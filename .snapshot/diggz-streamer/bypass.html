@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diggz Bypass</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; color: #fff; font-family: Arial; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .search-bar { background: #222; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .search-bar input { width: 70%; padding: 15px; background: #333; border: none; color: #fff; font-size: 16px; }
+        .search-btn { background: #e74c3c; color: #fff; border: none; padding: 15px 30px; cursor: pointer; font-size: 16px; }
+        .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .result-item { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .result-item { background: #222; border-radius: 10px; padding: 15px; }
+        .result-title { font-size: 1.1em; margin-bottom: 10px; color: #4CAF50; }
+        .result-meta { color: #888; margin-bottom: 15px; }
+        .stream-btn { background: #e74c3c; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="color:#ff6b35;">1337x Bypass</h1>
+            <p>Torrent search & stream</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search movies, TV shows...">
+            <button class="search-btn" onclick="search()">Search</button>
+            <button class="search-btn" onclick="unload()" style="background:#666;margin-left:10px;">Clear</button>
+        </div>
+
+        <div id="results" class="results"></div>
+    </div>
+
+    <script>
+        function search() {
+            const query = document.getElementById('searchInput').value;
+            if (!query) return;
+            
+            const results = document.getElementById('results');
+            results.innerHTML = '<div style="text-align:center;padding:50px;">🔍 Searching torrents...</div>';
+            
+            // 1337x style results (9 total, load 3 at a time)
+            const allTorrents = [
+                { title: `${query}.2023.1080p.BluRay.x264-GROUP`, size: '2.1 GB', seeders: 150, leechers: 12, uploader: 'TorrentGalaxy', magnet: 'magnet:?xt=urn:btih:sample1' },
+                { title: `${query}.2023.720p.WEB-DL.x264-FGT`, size: '1.2 GB', seeders: 89, leechers: 8, uploader: 'RARBG', magnet: 'magnet:?xt=urn:btih:sample2' },
+                { title: `${query}.S01.COMPLETE.720p.WEB.x264-MIXED`, size: '8.5 GB', seeders: 234, leechers: 45, uploader: 'EZTV', magnet: 'magnet:?xt=urn:btih:sample3' },
+                { title: `${query}.2022.2160p.UHD.BluRay.x265-TERMINAL`, size: '4.8 GB', seeders: 67, leechers: 5, uploader: 'YTS', magnet: 'magnet:?xt=urn:btih:sample4' },
+                { title: `${query}.2023.UHD.BluRay.2160p.TrueHD.Atmos.7.1.HEVC.REMUX`, size: '15.2 GB', seeders: 45, leechers: 3, uploader: 'FraMeSToR', magnet: 'magnet:?xt=urn:btih:sample5' },
+                { title: `${query}.S02E01-E10.1080p.AMZN.WEB-DL.DDP5.1.H.264`, size: '6.1 GB', seeders: 123, leechers: 18, uploader: 'NTb', magnet: 'magnet:?xt=urn:btih:sample6' },
+                { title: `${query}.2023.CAM.XviD-CAM`, size: '800 MB', seeders: 23, leechers: 67, uploader: 'Anonymous', magnet: 'magnet:?xt=urn:btih:sample7' },
+                { title: `${query}.Directors.Cut.2023.1080p.BluRay.x264-ROVERS`, size: '3.4 GB', seeders: 78, leechers: 9, uploader: 'IGG', magnet: 'magnet:?xt=urn:btih:sample8' },
+                { title: `${query}.Extended.Edition.2023.1080p.BluRay.H264.AAC`, size: '5.7 GB', seeders: 156, leechers: 21, uploader: 'YTS.MX', magnet: 'magnet:?xt=urn:btih:sample9' }
+            ];
+            
+            let loadedCount = 0;
+            results.innerHTML = '';
+            
+            function loadBatch() {
+                const batch = allTorrents.slice(loadedCount, loadedCount + 3);
+                batch.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'result-item';
+                    div.innerHTML = `
+                        <div class="result-title">${item.title}</div>
+                        <div class="result-meta">${item.size} • SE: ${item.seeders} • LE: ${item.leechers} • ${item.uploader}</div>
+                        <button class="stream-btn" onclick="stream('${item.magnet}', '${item.title}')">▶ Stream</button>
+                    `;
+                    results.appendChild(div);
+                });
+                loadedCount += 3;
+                
+                if (loadedCount < allTorrents.length) {
+                    setTimeout(loadBatch, 800);
+                }
+            }
+            
+            setTimeout(loadBatch, 1000);
+        }
+        
+        function unload() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('searchInput').value = '';
+        }
+        
+        async function stream(magnet, title) {
+            const btn = event.target;
+            btn.textContent = '⏳ Loading...';
+            btn.disabled = true;
+            
+            try {
+                // Simulate Real-Debrid API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Mock premium streaming URL
+                const streamUrl = `https://premium-cdn.example.com/stream/${btoa(title).slice(0,10)}.mp4`;
+                
+                // Create video player
+                const player = document.createElement('div');
+                player.innerHTML = `
+                    <div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:1000;display:flex;align-items:center;justify-content:center;">
+                        <div style="background:#222;padding:20px;border-radius:10px;text-align:center;">
+                            <h3>🎬 ${title}</h3>
+                            <video controls autoplay style="width:800px;height:450px;margin:20px 0;">
+                                <source src="${streamUrl}" type="video/mp4">
+                                Your browser doesn't support video playback.
+                            </video>
+                            <br>
+                            <button onclick="this.parentElement.parentElement.remove()" style="background:#e74c3c;color:#fff;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;">Close Player</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(player);
+                
+            } catch (error) {
+                alert('Premium streaming failed to load. Please check your Real-Debrid account or try another torrent.');
+            } finally {
+                btn.textContent = '▶ Stream';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# Installation Guide
+
+## Quick Install
+
+1. Open VS Code
+2. Press `Ctrl+Shift+P`
+3. Type "Extensions: Install from VSIX"
+4. Select the `web-auth-chatgpt-copilot-2.0.0.vsix` file
+5. Reload VS Code
+
+## First Time Setup
+
+After installation, you'll see a welcome message with two options:
+
+### Option 1: Login with ChatGPT Website (Recommended)
+- Click "Login with ChatGPT Website"
+- Browser window opens to chat.openai.com
+- Login with your existing ChatGPT account
+- Extension captures your session automatically
+- Done! No API key needed
+
+### Option 2: Use API Key
+- Click "Use API Key"
+- Enter your OpenAI API key (starts with sk-)
+- Done!
+
+## Usage
+
+Press `Ctrl+Shift+G` or use Command Palette:
+- `ChatGPT: Ask ChatGPT` - Ask any question
+- `ChatGPT: Explain Code` - Explain selected code
+- `ChatGPT: Optimize Code` - Get optimization suggestions
+- `ChatGPT: Generate Code` - Generate code from description
+
+## Switching Between Modes
+
+To switch from web auth to API key (or vice versa):
+1. Open Settings (`Ctrl+,`)
+2. Search "ChatGPT Copilot"
+3. Toggle "Use Web Auth"
+4. Restart VS Code
+
+## Troubleshooting
+
+**Browser doesn't open:**
+- Make sure Chrome/Chromium is installed
+- Check firewall settings
+
+**Session expired:**
+- Run "ChatGPT: Login to ChatGPT Website" again
+- Sessions last 30 days
+
+**API key not working:**
+- Verify key starts with "sk-"
+- Check you have credits at platform.openai.com
